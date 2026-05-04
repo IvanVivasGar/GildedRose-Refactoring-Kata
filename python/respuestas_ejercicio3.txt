@@ -1,0 +1,25 @@
+Respuestas Ejercicio 3 - Módulo 3
+
+Preguntas de Retrospectiva Grupal:
+
+¿Qué parte del proceso fue la más incómoda? ¿Por qué?
+Escribir y garantizar que los tests de caracterización cubran todos los flujos en el código legacy (Módulo 1) sin tocar nada, debido a que el código original con múltiples niveles de anidamiento es difícil de leer y razonar mentalmente.
+
+¿Hubo algún momento en que el test falló inesperadamente? ¿Qué revelaba ese fallo?
+Sí. En el refactoring paso a paso, los tests pueden fallar por off-by-one errors (como los operadores lógicos < o <= en los días del Backstage pass) o al reordenar los if/else y perder la cascada lógica original. Eso revela lo fácil que es introducir regresiones en código altamente acoplado.
+
+¿Cuál fue la diferencia entre escribir tests de caracterización y tests de TDD?
+Los tests de caracterización se escriben a posteriori para fijar el comportamiento actual de un código que ya existe ("golden master"), incluso si está mal diseñado; su objetivo es crear una red de seguridad. Los tests TDD se escriben a priori para definir cómo debería comportarse una nueva funcionalidad antes de que exista el código que la implementa.
+
+Reflexión Individual:
+
+Describe en 3 líneas la estrategia que seguiste.
+1. Escribí pruebas unitarias para todas las combinaciones existentes.
+2. Refactoricé iterativamente usando el patrón Strategy y la inyección por factoría.
+3. Al añadir la funcionalidad nueva, solo tuve que aplicar TDD creando una nueva clase `ConjuredItemUpdater` sin tocar el núcleo.
+
+¿Qué harías diferente si repitieras el kata?
+Prestaría aún más atención a las pruebas mutantes o usaría Approval Testing (TextTest) directamente en lugar de solo pruebas unitarias manuales para ganar más velocidad en la fase de caracterización.
+
+¿Qué técnica de esta actividad puedes aplicar en tu proyecto actual?
+El patrón de refactorización "Branch by Abstraction" o Strategy para desenredar sentencias if/switch gigantes en sistemas legacy antes de añadir una nueva funcionalidad. Además del flujo estricto "rojo, verde, refactor".
