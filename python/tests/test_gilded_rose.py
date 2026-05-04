@@ -102,5 +102,25 @@ class GildedRoseTest(unittest.TestCase):
         gilded_rose.update_quality()
         self.assertEqual(50, items[0].quality)
 
+    def test_conjured_item_degrades_twice_as_fast_before_sell_date(self):
+        items = [Item("Conjured Mana Cake", 5, 20)]
+        gilded_rose = GildedRose(items)
+        gilded_rose.update_quality()
+        self.assertEqual(18, items[0].quality)
+        self.assertEqual(4, items[0].sell_in)
+
+    def test_conjured_item_degrades_four_times_after_sell_date(self):
+        items = [Item("Conjured Mana Cake", 0, 20)]
+        gilded_rose = GildedRose(items)
+        gilded_rose.update_quality()
+        self.assertEqual(16, items[0].quality)
+        self.assertEqual(-1, items[0].sell_in)
+
+    def test_conjured_quality_never_below_zero(self):
+        items = [Item("Conjured Mana Cake", 5, 1)]
+        gilded_rose = GildedRose(items)
+        gilded_rose.update_quality()
+        self.assertEqual(0, items[0].quality)
+
 if __name__ == '__main__':
     unittest.main()

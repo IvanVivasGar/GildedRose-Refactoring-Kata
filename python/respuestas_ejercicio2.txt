@@ -1,0 +1,15 @@
+Respuestas Ejercicio 2 - Módulo 2
+
+Revisión SOLID del nuevo diseño (Patrón Strategy):
+
+S (Single Responsibility): ¿Cada clase tiene una sola razón de cambio?
+Sí. Cada `ItemUpdater` (ej. `AgedBrieUpdater`, `NormalItemUpdater`) tiene la única responsabilidad de conocer la regla de negocio para degradar o mejorar su tipo específico de ítem. Si cambian las reglas de "Aged Brie", solo modificamos `AgedBrieUpdater`. La clase `UpdaterFactory` tiene la única responsabilidad de instanciar la estrategia correcta.
+
+O (Open/Closed): ¿Se puede añadir un nuevo tipo de ítem sin modificar el código existente?
+Sí. El sistema está abierto a la extensión y cerrado a la modificación. Para añadir un nuevo ítem, simplemente se crea una nueva clase (ej. `ConjuredItemUpdater`) y se registra en el diccionario `_registry` de `UpdaterFactory`. No es necesario modificar la clase principal `GildedRose` ni alterar condicionales existentes, porque ya no hay condicionales de tipo.
+
+L (Liskov): ¿Cada ItemUpdater puede sustituir a la clase base sin cambiar el comportamiento esperado?
+Sí. Todas las clases hijas (`NormalItemUpdater`, `SulfurasUpdater`, etc.) implementan correctamente el método `update()` definido por la clase base (o interfaz implícita) `ItemUpdater`, permitiendo que el cliente (`GildedRose`) llame a `update()` de manera uniforme y sin conocer la clase concreta que está ejecutando.
+
+D (Dependency Inversion): ¿GildedRose depende de la abstracción ItemUpdater o de implementaciones concretas?
+Depende de abstracciones. `GildedRose` interactúa únicamente con el método polimórfico `update()` de los objetos retornados por el `UpdaterFactory`, sin conocer si está tratando con un `AgedBrieUpdater` o un `NormalItemUpdater`. La lógica condicional está aislada en la fábrica.
