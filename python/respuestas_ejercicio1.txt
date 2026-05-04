@@ -1,0 +1,38 @@
+Respuestas Ejercicio 1 - Módulo 1
+
+1. ¿Cuántos tipos de ítems diferentes se mencionan? ¿Cuál es el comportamiento de cada uno?
+- Normal: quality baja 1 por día, y 2 por día tras sellin=0.
+- Aged Brie: quality sube 1 por día a medida que envejece (2 por día tras sellin=0).
+- Sulfuras, Hand of Ragnaros: quality nunca cambia (siempre es 80) y sellin no cambia.
+- Backstage passes to a TAFKAL80ETC concert: sube 1 por día, +2 si sellin <= 10, +3 si sellin <= 5. Cae a 0 tras el concierto.
+- Conjured (por implementar): quality baja el doble de rápido que un ítem normal.
+
+2. ¿Qué significa sellin? ¿Qué significa quality? ¿Cuáles son sus límites?
+- sellin: Número de días que tenemos para vender el artículo. Puede ser negativo.
+- quality: El valor del artículo.
+- Límites: quality nunca es negativa y nunca es mayor a 50 (excepto Sulfuras que es siempre 80).
+
+3. ¿Cuál es la restricción más importante sobre la clase Item?
+- No se puede modificar la clase Item ni la propiedad items de GildedRose.
+
+4. ¿Qué nuevo ítem hay que implementar al final del kata?
+- "Conjured" (o "Conjured Mana Cake").
+
+Ficha de análisis de código legacy:
+- [x] Método demasiado largo (> 20 líneas sin separación lógica)
+- [x] Condicionales anidados (profundidad > 3)
+- [x] Números mágicos (valores literales sin nombre como 11, 6, 50)
+- [x] Strings literales repetidos ("Aged Brie", "Sulfuras...", etc.)
+- [x] Falta de abstracción (toda la lógica en un solo lugar)
+
+PUNTOS DE CAMBIO:
+Línea aproximada: 10
+¿Qué riesgo tiene modificar ahí directamente? Alta posibilidad de introducir bugs de regresión, ya que los condicionales anidados están muy acoplados y su comprensión es difícil.
+
+DEPENDENCIAS:
+¿Qué clases/structs usa Gilded Rose? Item
+¿Quién llama a updateQuality()? El cliente o sistema externo que gestiona el inventario.
+
+PREGUNTAS SIN RESPUESTA:
+¿Qué pasa si quality es negativa al entrar? El sistema podría seguir degradándola (pero en teoría la precondición es que no entra negativa).
+¿Qué pasa con un nombre de ítem desconocido? Se trata como un ítem "Normal".
